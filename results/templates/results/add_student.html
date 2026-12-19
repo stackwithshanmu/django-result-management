@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add Student - Django +2 Result Project</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f4ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      width: 500px;
+      margin: 30px 0;
+    }
+    .header { text-align: center; margin-bottom: 25px; }
+    .header h2 { color: #1a237e; font-size: 20px; }
+    table { width: 100%; border-collapse: collapse; }
+    td { padding: 10px 6px; font-size: 14px; }
+    td:first-child { font-weight: bold; color: #333; width: 45%; }
+    input {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    input:focus { outline: none; border-color: #1a237e; }
+    .section-label {
+      background: #e8eaf6;
+      color: #1a237e;
+      font-weight: bold;
+      font-size: 13px;
+      padding: 7px 10px;
+      border-radius: 4px;
+      text-align: center;
+    }
+    .error {
+      background: #ffebee;
+      color: #c62828;
+      padding: 10px;
+      border-radius: 7px;
+      font-size: 13px;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+    .btn-save {
+      width: 100%;
+      margin-top: 20px;
+      padding: 13px;
+      background: #1a237e;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .btn-save:hover { background: #283593; }
+    .btn-back {
+      display: block;
+      text-align: center;
+      margin-top: 12px;
+      color: #1a237e;
+      text-decoration: none;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+<div class="card">
+  <div class="header">
+    <h2>+2 Student Result Entry</h2>
+  </div>
+
+  {% if error %}
+    <div class="error">❌ {{ error }}</div>
+  {% endif %}
+
+  <form method="POST">
+    {% csrf_token %}
+    <table>
+      <tr><td colspan="2" class="section-label">Personal Information</td></tr>
+      <tr>
+        <td>Student Name</td>
+        <td><input type="text" name="student_name" placeholder="Enter full name" required></td>
+      </tr>
+      <tr>
+        <td>Date of Birth</td>
+        <td><input type="date" name="date_of_birth" required></td>
+      </tr>
+      <tr>
+        <td>Register Number</td>
+        <td><input type="text" name="register_number" placeholder="Enter register number" required></td>
+      </tr>
+
+      <tr><td colspan="2" style="padding-top:10px;">
+        <div class="section-label">Subject Marks (0 – 100)</div>
+      </td></tr>
+      <tr>
+        <td>Tamil Marks</td>
+        <td><input type="number" name="tamil_marks" min="0" max="100" placeholder="0 - 100" required></td>
+      </tr>
+      <tr>
+        <td>English Marks</td>
+        <td><input type="number" name="english_marks" min="0" max="100" placeholder="0 - 100" required></td>
+      </tr>
+      <tr>
+        <td>Mathematics</td>
+        <td><input type="number" name="maths_marks" min="0" max="100" placeholder="0 - 100" required></td>
+      </tr>
+      <tr>
+        <td>Physics Marks</td>
+        <td><input type="number" name="physics_marks" min="0" max="100" placeholder="0 - 100" required></td>
+      </tr>
+      <tr>
+        <td>Chemistry Marks</td>
+        <td><input type="number" name="chemistry_marks" min="0" max="100" placeholder="0 - 100" required></td>
+      </tr>
+      <tr>
+        <td>Biology Marks</td>
+        <td><input type="number" name="biology_marks" min="0" max="100" placeholder="0 - 100" required></td>
+      </tr>
+    </table>
+
+    <button type="submit" class="btn-save">💾 Save Student Details</button>
+  </form>
+  <a href="{% url 'dashboard' %}" class="btn-back">← Back to Dashboard</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>View Result - Django +2 Result Project</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #9fa5e5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .card {
+      background: white;
+      padding: 45px 40px;
+      border-radius: 14px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+      width: 420px;
+      text-align: center;
+    }
+    .card h2 { color: #1a237e; font-size: 22px; margin-bottom: 5px; }
+    .card p { color: #888; font-size: 13px; margin-bottom: 30px; }
+    .form-group { text-align: left; margin-bottom: 18px; }
+    .form-group label {
+      font-weight: bold;
+      color: #333;
+      font-size: 14px;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #ccc;
+      border-radius: 7px;
+      font-size: 14px;
+    }
+    .form-group input:focus { outline: none; border-color: #1a237e; }
+    .btn-view {
+      width: 100%;
+      padding: 13px;
+      background: #1a237e;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .btn-view:hover { background: #283593; }
+    .back-link {
+      display: block;
+      margin-top: 18px;
+      color: #1a237e;
+      font-size: 13px;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+<div class="card">
+  <h2>+2 Student Result</h2>
+  <p>Enter your details to view result</p>
+
+  <form method="POST" action="{% url 'result_view' %}">
+    {% csrf_token %}
+    <div class="form-group">
+      <label>Register Number</label>
+      <input type="text" name="register_number" placeholder="Enter your register number" required>
+    </div>
+    <div class="form-group">
+      <label>Date of Birth</label>
+      <input type="date" name="date_of_birth" required>
+    </div>
+    <button type="submit" class="btn-view">View Result</button>
+  </form>
+
+  <a href="{% url 'login' %}" class="back-link">← Admin Login</a>
+</div>
+</body>
+</html>

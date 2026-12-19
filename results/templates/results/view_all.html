@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>All Students - Django +2 Result Project</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; background: #f0f4ff; min-height: 100vh; }
+    nav {
+      background: #1a237e;
+      color: white;
+      padding: 16px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav h2 { font-size: 18px; }
+    nav a {
+      color: white;
+      text-decoration: none;
+      background: rgba(255,255,255,0.2);
+      padding: 7px 16px;
+      border-radius: 6px;
+      font-size: 14px;
+      margin-left: 10px;
+    }
+    .container { padding: 30px; }
+    h3 { color: #1a237e; margin-bottom: 20px; font-size: 20px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+    thead { background: #1a237e; color: white; }
+    th { padding: 13px 12px; text-align: center; font-size: 14px; }
+    td { padding: 11px 12px; text-align: center; font-size: 14px; border-bottom: 1px solid #eee; }
+    tr:hover { background: #f5f5ff; }
+    .pass { color: #2e7d32; font-weight: bold; }
+    .fail { color: #c62828; font-weight: bold; }
+    .no-data {
+      text-align: center;
+      padding: 40px;
+      color: #888;
+      font-size: 16px;
+      background: white;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <h2>+2 Student Result Administrator</h2>
+  <div>
+    <a href="{% url 'add_student' %}">➕ Add Student</a>
+    <a href="{% url 'dashboard' %}">🏠 Dashboard</a>
+    <a href="{% url 'logout' %}">Logout</a>
+  </div>
+</nav>
+
+<div class="container">
+  <h3>📋 All Student Details</h3>
+
+  {% if students %}
+  <table>
+    <thead>
+      <tr>
+        <th>S.No</th>
+        <th>Register No</th>
+        <th>Student Name</th>
+        <th>Date of Birth</th>
+        <th>Tamil</th>
+        <th>English</th>
+        <th>Maths</th>
+        <th>Physics</th>
+        <th>Chemistry</th>
+        <th>Biology</th>
+        <th>Total</th>
+        <th>Percentage</th>
+        <th>Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in students %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ s.register_number }}</td>
+        <td>{{ s.student_name }}</td>
+        <td>{{ s.date_of_birth }}</td>
+        <td>{{ s.tamil_marks }}</td>
+        <td>{{ s.english_marks }}</td>
+        <td>{{ s.maths_marks }}</td>
+        <td>{{ s.physics_marks }}</td>
+        <td>{{ s.chemistry_marks }}</td>
+        <td>{{ s.biology_marks }}</td>
+        <td><b>{{ s.total_marks }}</b></td>
+        <td>{{ s.percentage }}%</td>
+        <td>
+          {% if s.result_status == 'Pass' %}
+            <span class="pass">✅ Pass</span>
+          {% else %}
+            <span class="fail">❌ Fail</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="no-data">No student records found. Add students first!</div>
+  {% endif %}
+</div>
+
+</body>
+</html>

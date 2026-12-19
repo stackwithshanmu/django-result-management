@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard - Django +2 Result Project</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f4ff;
+      min-height: 100vh;
+    }
+    nav {
+      background: #1a237e;
+      color: white;
+      padding: 16px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav h2 { font-size: 18px; }
+    nav a {
+      color: white;
+      text-decoration: none;
+      background: rgba(255,255,255,0.2);
+      padding: 7px 16px;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    nav a:hover { background: rgba(255,255,255,0.3); }
+    .container {
+      max-width: 500px;
+      margin: 60px auto;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 14px;
+      padding: 40px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .card h2 {
+      color: #1a237e;
+      font-size: 22px;
+      margin-bottom: 35px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      margin-bottom: 15px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 9px;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+    }
+    .btn-blue  { background: #1a237e; color: white; }
+    .btn-green { background: #2e7d32; color: white; }
+    .btn-red   { background: #c62828; color: white; }
+    .btn-blue:hover  { background: #283593; }
+    .btn-green:hover { background: #388e3c; }
+    .btn-red:hover   { background: #d32f2f; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <h2>+2 Student Result Administrator</h2>
+  <a href="{% url 'logout' %}">Logout</a>
+</nav>
+
+<div class="container">
+  <div class="card">
+    <h2>Welcome, Admin!</h2>
+    <a href="{% url 'add_student' %}"       class="btn btn-blue">➕ Add New Student Details</a>
+    <a href="{% url 'view_all_students' %}"  class="btn btn-green">📋 View All Student Details</a>
+    <a href="{% url 'logout' %}"             class="btn btn-red">🚪 Logout</a>
+  </div>
+</div>
+
+</body>
+</html>
