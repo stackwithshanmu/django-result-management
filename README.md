@@ -6,7 +6,7 @@ their register number and date of birth.
 
 ## Features
 
-- **Admin login** with session-based custom authentication
+- **Admin login** with session-based custom authentication; passwords are stored as salted PBKDF2 hashes, never plain text
 - **Add students** with marks for Tamil, English, Maths, Physics, Chemistry and Biology
 - **Automatic results:** total, percentage and Pass/Fail (pass mark 35 in every subject)
 - **Duplicate check** on register numbers
@@ -31,7 +31,7 @@ pip install -r requirements.txt
 # 3. Create the database
 python manage.py migrate
 
-# 4. Create an admin login (choose your own username and password)
+# 4. Create an admin login (choose your own username and password; it is hashed automatically)
 python manage.py shell -c "from results.models import AdminUser; AdminUser.objects.create(username='admin', password='choose-a-password')"
 
 # 5. Start the server
@@ -39,6 +39,14 @@ python manage.py runserver
 ```
 
 Open http://127.0.0.1:8000/
+
+## Run the tests
+
+```bash
+python manage.py test results
+```
+
+11 automated tests cover login, password hashing, result calculation (total, percentage, pass/fail) and the student result lookup.
 
 ## Pages
 

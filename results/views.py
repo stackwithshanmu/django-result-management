@@ -1,3 +1,4 @@
+from django.contrib.auth.hashers import make_password
 from django.shortcuts import render, redirect
 from .models import AdminUser, StudentResult
 
@@ -8,12 +9,14 @@ def login_view(request):
     if request.method == 'POST':
         username = request.POST['username']
         password = request.POST['password']
-        try:
-            user = AdminUser.objects.get(username=username, password=password)
+        user = AdminUser.objects.filter(username=username).first()
+        if user and user.check_password(password):
+            request.session.cycle_key()  # new session id after login
             request.session['admin'] = username
             return redirect('dashboard')
-        except AdminUser.DoesNotExist:
-            error = 'Invalid username or password!'
+        if user is None:
+            make_password(password)  # same work as a real check, so timing doesn't reveal usernames
+        error = 'Invalid username or password!'
     return render(request, 'results/login.html', {'error': error})
 
 
@@ -89,6 +92,10 @@ def student_result_search(request):
 
 
 def student_result_view(request):
+    # This page only makes sense after submitting the search form
+    if request.method != 'POST':
+        return redirect('result_search')
+
     error = ''
     student = None
     if request.method == 'POST':

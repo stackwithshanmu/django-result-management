@@ -1,12 +1,32 @@
+from django.contrib.auth.hashers import check_password, identify_hasher, make_password
 from django.db import models
+
+
+def is_hashed(value):
+    """True if `value` is already a Django password hash."""
+    try:
+        identify_hasher(value)
+        return True
+    except ValueError:
+        return False
 
 
 class AdminUser(models.Model):
     username = models.CharField(max_length=50, unique=True)
-    password = models.CharField(max_length=100)
+    # Stores a salted hash (PBKDF2), never the plain-text password
+    password = models.CharField(max_length=128)
 
     class Meta:
         db_table = 'admin_user'
+
+    def save(self, *args, **kwargs):
+        # Hash the password if a plain-text value was assigned
+        if self.password and not is_hashed(self.password):
+            self.password = make_password(self.password)
+        super().save(*args, **kwargs)
+
+    def check_password(self, raw_password):
+        return check_password(raw_password, self.password)
 
     def __str__(self):
         return self.username
